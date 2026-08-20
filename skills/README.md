@@ -2,6 +2,8 @@
 
 本目录用于存放和管理常用的 Codex/AgentKit 技能（Skills），方便快速复用各类工作流和工具集成。
 
+> 本次共收录 **21 个** 全网高频 Codex Skills，均来自官方仓库（OpenAI / Anthropic）与社区精选合集（ComposioHQ/awesome-codex-skills），每个技能均含独立的 `SKILL.md`。
+
 ---
 
 ## 📋 目录结构
@@ -17,59 +19,76 @@ skills/
 
 ## 🚀 常用 Skills 列表
 
-### 🔧 系统内置技能
-| 技能名称 | 描述 | 路径 |
+### 📝 开发规划与工作流
+| 技能名称 | 描述 | 来源 |
 |---------|------|------|
-| imagegen | AI 图片生成与编辑，支持生成照片、插画、纹理、Sprite 等位图资源 | `~/.codex/skills/.system/imagegen/` |
-| openai-docs | OpenAI 官方文档查询，API 使用指南与模型升级建议 | `~/.codex/skills/.system/openai-docs/` |
-| plugin-creator | Codex 插件脚手架创建与管理工具 | `~/.codex/skills/.system/plugin-creator/` |
-| skill-creator | 新技能开发指南与模板 | `~/.codex/skills/.system/skill-creator/` |
-| skill-installer | 从 GitHub 或精选列表安装技能 | `~/.codex/skills/.system/skill-installer/` |
+| [create-plan](create-plan/) | 编码任务前生成简洁、可执行的任务计划，只读模式拆解需求 | ComposioHQ |
+| [cli-creator](cli-creator/) | 构建可在任意仓库运行的高质量、可组合 CLI 工具 | openai/skills |
+| [migrate-to-codex](migrate-to-codex/) | 将 Claude Code 的 skills/agents/config 迁移到 Codex | openai/skills |
+| [yeet](yeet/) | 一句话完成 stage、commit、push 并开启 GitHub PR | openai/skills |
 
-### 🌐 联网与搜索
-| 技能名称 | 描述 | 状态 |
+### 🧪 测试与质量
+| 技能名称 | 描述 | 来源 |
 |---------|------|------|
-| byted-web-search | 火山引擎联网搜索 API，支持网页/图片搜索，时效性信息查询 | ✅ 已安装 |
+| [webapp-testing](webapp-testing/) | 基于 Playwright 对 Web 应用执行自动化测试并汇总报告 | anthropics/skills |
+| [security-best-practices](security-best-practices/) | 代码安全最佳实践检查，识别常见安全风险 | openai/skills |
+| [security-threat-model](security-threat-model/) | 自动分析代码/系统安全威胁模型 | openai/skills |
+| [changelog-generator](changelog-generator/) | 从 git 提交历史生成用户友好的更新日志 | ComposioHQ |
 
-### 💻 开发与工程
-| 技能名称 | 描述 | 状态 |
+### 🔧 GitHub / CI 集成
+| 技能名称 | 描述 | 来源 |
 |---------|------|------|
-| code-review | 系统化代码审查工作流，支持 PR/Diff 分析与质量评估 | ✅ 已安装 |
-| github | GitHub CLI 集成，Issue/PR/CI 管理 | ✅ 已安装 |
-| issue-fix | Bug 排查与修复工作流，问题复现、定位、修复与验证 | ✅ 已安装 |
+| [gh-fix-ci](gh-fix-ci/) | 读取失败的 GitHub Actions 检查，诊断根因并给出修复 | openai/skills |
+| [gh-address-comments](gh-address-comments/) | 读取 PR 审查评论并自动生成对应代码修复 | openai/skills |
 
-### 📦 技能管理
-| 技能名称 | 描述 | 状态 |
+### 🎨 前端与设计
+| 技能名称 | 描述 | 来源 |
 |---------|------|------|
-| skills-management | AgentKit 技能中心管理，支持上传/下载/发布/同步技能 | ✅ 已安装 |
+| [frontend-design](frontend-design/) | 编码设计规范与组件风格，生成高质量前端页面 | anthropics/skills |
+
+### 🛠 MCP / 工具集成
+| 技能名称 | 描述 | 来源 |
+|---------|------|------|
+| [mcp-builder](mcp-builder/) | 四阶段引导构建高质量 MCP Server（Python/Node） | anthropics/skills |
+| [connect](connect/) | 通过 Composio 连接 1000+ 外部应用（GitHub/Notion/Slack 等） | ComposioHQ |
+
+### 📄 办公文档处理
+| 技能名称 | 描述 | 来源 |
+|---------|------|------|
+| [docx](docx/) | 生成、编辑 Word 文档 | anthropics/skills |
+| [pdf](pdf/) | 生成、处理 PDF 文档 | anthropics/skills |
+| [xlsx](xlsx/) | 生成、处理 Excel 表格 | anthropics/skills |
+| [pptx](pptx/) | 生成、处理 PowerPoint 演示文稿 | anthropics/skills |
+
+### 📁 文件与内容
+| 技能名称 | 描述 | 来源 |
+|---------|------|------|
+| [file-organizer](file-organizer/) | 智能整理、重命名、清理本地文件系统 | ComposioHQ |
+| [content-research-writer](content-research-writer/) | 研究驱动写作，自动调研、引用、生成高质量文章 | ComposioHQ |
+
+### 🧩 技能管理（元技能）
+| 技能名称 | 描述 | 来源 |
+|---------|------|------|
+| [skill-creator](skill-creator/) | 引导创建新 Skill，自动生成规范化的 SKILL.md | anthropics/skills |
+| [skill-installer](skill-installer/) | 从 GitHub 或精选列表安装 Skill 到本地目录 | ComposioHQ |
 
 ---
 
-## ➕ 添加自定义 Skill
-
-### 方式一：手动创建
-1. 在本目录下创建新文件夹：`mkdir <your-skill-name>`
-2. 在文件夹内创建 `SKILL.md` 文件，按照技能规范编写
-3. 在本 README 的对应分类下添加技能条目
-
-### 方式二：使用 skill-creator
-使用内置的 `skill-creator` 技能引导创建新技能，自动生成模板结构：
-```
-使用 skill-creator 创建新技能
-```
-
-### 方式三：从外部安装
-使用 `skill-installer` 从 GitHub 或技能仓库安装：
-```
-使用 skill-installer 安装 <repo-path>
-```
+## 📦 已安装的其它系统技能（~/.agents/skills）
+| 技能名称 | 描述 | 状态 |
+|---------|------|------|
+| byted-web-search | 火山引擎联网搜索 API，支持网页/图片搜索 | ✅ 已安装 |
+| code-review | 系统化代码审查工作流，支持 PR/Diff 分析 | ✅ 已安装 |
+| github | GitHub CLI 集成，Issue/PR/CI 管理 | ✅ 已安装 |
+| issue-fix | Bug 排查与修复工作流 | ✅ 已安装 |
+| skills-management | AgentKit 技能中心管理，上传/下载/发布/同步 | ✅ 已安装 |
 
 ---
 
 ## 📝 Skill 编写规范
 
 每个 Skill 的 `SKILL.md` 应包含以下部分：
-1. **技能名称与描述**：清晰说明技能用途与触发场景
+1. **技能名称与描述**：YAML frontmatter 中声明 `name` 与 `description`（触发匹配依据）
 2. **使用说明**：调用方式、参数说明、示例
 3. **工作流程**：技能执行的步骤指引
 4. **依赖与配置**：所需 API Key、环境变量、外部工具
@@ -93,3 +112,11 @@ skills/
 2. 每个技能保持单一职责，功能复杂时拆分为多个技能
 3. 为常用技能添加触发关键词，方便自动识别调用
 4. 定期更新技能文档，保持与实际功能同步
+
+---
+
+## 🔗 技能来源仓库
+
+- **openai/skills** — OpenAI 官方精选技能：https://github.com/openai/skills
+- **anthropics/skills** — Anthropic 官方技能：https://github.com/anthropics/skills
+- **ComposioHQ/awesome-codex-skills** — 社区精选 Codex 技能：https://github.com/ComposioHQ/awesome-codex-skills
